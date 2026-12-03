@@ -42,8 +42,10 @@ def keyring_secrets_provider():
 def connector_config():
     return CSVConnectorConfig(
         name="test_connector",
-        catalog_input_file="tests/data/input/Health-RI_LUMC_catalogue.csv",
-        dataset_input_file="tests/data/input/Health-RI_LUMC_datasets.csv",
+        catalog_input_file=Path("tests/data/input/Health-RI_LUMC_catalogue.csv"),
+        dataset_input_file=Path("tests/data/input/Health-RI_LUMC_datasets.csv"),
+        separator=";",
+        header=0,
     )
 
 
@@ -53,7 +55,6 @@ def extractor_config():
         name="test_extractor",
         extractor_type="df",
         mapping_file=Path("tests/config/mappings_test.yaml"),
-        language_tags=["en", "nl"],
     )
     x_config.get_mappings()  # TODO the extractor config should handle the get_mappings step internally when the config is initialized, so that the user doesn't have to worry about this extra step and doesn't forget to do it, which could lead to errors later on in the pipeline when the mappings are needed but not set in the config. So ideally, the ExtractorConfig class should have a method that is called when the config is initialized that automatically calls get_mappings and sets the mappings attribute of the config, so that the user doesn't have to worry about this extra step and doesn't forget to do it, which could lead to errors later on in the pipeline when the mappings are needed but not set in the config. #TODO the function also now returns the mappings, but this is not really needed, since the mappings are now set as an attribute of the config, so the function could just return None
     return x_config
