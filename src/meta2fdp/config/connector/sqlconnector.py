@@ -1,6 +1,7 @@
 """Base class for SQL connector configurations."""
 
 from typing import Dict, Any
+from pydantic import ConfigDict, Field
 from meta2fdp.config.base import BaseConfig
 from meta2fdp.secrets.environmentprovider import EnvSecretsProvider
 from meta2fdp.secrets.keyringprovider import KeyringSecretsProvider
@@ -13,8 +14,9 @@ class SQLConnectorConfig(BaseConfig):
     config_type: str = "connector"
     connector_name: str
     connector_type: str
-    environmentprovider = EnvSecretsProvider  # not public
-    keyringprovider = KeyringSecretsProvider  # not public
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+    environmentprovider: EnvSecretsProvider = Field(default_factory=EnvSecretsProvider)
+    keyringprovider: KeyringSecretsProvider = Field(default_factory=KeyringSecretsProvider)
     tds_version: str = "7.4"  # default tds version for mssql
     catalog_id: str = "catalog"  # default catalog table name
     dataset_id: str = "dataset"  # default dataset table name
@@ -28,5 +30,7 @@ class SQLConnectorConfig(BaseConfig):
             "connector_type": self.connector_type,
         }
 
-    def parse_yaml(self, yaml_data: Dict[str, Any]):
-        self.parse_yaml(yaml_data)
+
+    def validate_config(self) -> bool:
+        type(self).model_validate(self.model_dump())
+        return True
