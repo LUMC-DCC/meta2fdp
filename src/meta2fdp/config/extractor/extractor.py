@@ -36,7 +36,7 @@ class ExtractorConfig(BaseConfig):
     def parse_yaml(self, path: Path):
         self.parse_yaml(path)
 
-    def get_mappings(self) -> Dict[str, str | Dict[str, Any]]:
+    def get_mappings(self) -> Dict[str, str | Dict[str, Any]] | None:
         # todo allow for path to be passed as an argument, and for the mappings to be set directly in the configuration as well, with the file being used as a fallback if the mappings are not set directly in the configuration
         """Set mappings based on mapping_file attribute. Return a dictionary of mappings from the configuration."""
         if (

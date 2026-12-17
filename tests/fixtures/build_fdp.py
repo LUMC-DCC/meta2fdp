@@ -157,7 +157,7 @@ def update_schema(schemas, token, resource):
 
 
 # Main execution
-def setup(compose_dir=None, config=None):
+def setup(compose_dir: Path, config: dict):
     """Set up the environment by starting the FDP server, obtaining API tokens, and updating schemas."""
     # Step 1: Set environment variables
     # use .env.test file for env vars related to the ephemeral FDP server setup
@@ -165,6 +165,7 @@ def setup(compose_dir=None, config=None):
     os.environ["FDP_VERSION"] = os.environ["FDP_BASE_VERSION"]
 
     # Step 2: Run Docker Compose to start FDP ephemeral server
+    logging.info(f"Starting FDP server using docker compose in {compose_dir}...")
     subprocess.run(["docker", "compose", "up", "-d"], cwd=compose_dir)
 
     # set up token secrets environment for ephemeral usecase:
@@ -203,7 +204,7 @@ def setup(compose_dir=None, config=None):
     update_schema(schemas, token, "Dataset")
 
 
-def teardown(compose_dir, config=None):
+def teardown(compose_dir: Path, config: dict | None = None):
     """Tear down the environment by stopping the FDP server and cleaning up environment variables and keyring entries."""
     subprocess.run(["docker", "compose", "down", "-v"], cwd=compose_dir)
     # cleanup env vars and keyring set by build_fdp.setup() to avoid cross-test pollution
@@ -234,7 +235,7 @@ def fdp_server(config):
     uses the `config` fixture to set environment variables.
     """
     compose_dir = Path(os.environ["FDP_COMPOSE_PATH"]).resolve()
-    dotenv.load_dotenv("tests\.env.test")  # Load env vars from .env.test file
+    dotenv.load_dotenv(Path("tests/.env.test"))  # Load env vars from .env.test file
     # check if docker is running before trying to set up the server, to avoid long timeouts when docker is not running or not installed
     try:
         subprocess.run(
@@ -247,7 +248,7 @@ def fdp_server(config):
         raise RuntimeError(
             "Docker does not seem to be running or accessible. Please ensure Docker is installed and running before running the tests."
         )
-    setup(config=config, compose_dir=compose_dir)
+    setup(compose_dir=compose_dir, config=config)
     if config["stayalive"]:
         try:
             yield
