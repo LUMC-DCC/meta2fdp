@@ -60,3 +60,7 @@ exclude_patterns = []
 
 html_theme = "sphinx_book_theme"
 # html_static_path = ["_static"] # enable when using custom CSS, images, or other static files
+
+autodoc_default_options = {
+    "exclude-members": "Field,Series,model_validator,replace_nones_with_defaults",
+}
