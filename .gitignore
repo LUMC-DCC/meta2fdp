@@ -14,4 +14,4 @@ envs
 tests/.env.test.local
 
 # Docs
-docs/build/
+docs/build/*
