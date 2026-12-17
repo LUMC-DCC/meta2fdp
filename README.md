@@ -144,8 +144,15 @@ pipeline = PublishCatalogsDatasetsMetadataPipeline(
 pipeline.run()
 ```
 
-Building the configs only assembles the pipeline. `pipeline.run()` publishes, so it needs a reachable FDP and credentials: the username comes from the `FDP_USERNAME` environment variable and the token from the system keyring. `HRIcore_v2_LUMC` and `default_values_lumc.yaml` hold LUMC-specific defaults. The [user guide](docs/source/user_guide.md) explains how to configure the FDP endpoint and credentials, and the [pipeline usage guide](docs/source/pipeline_usage.md) has more pipeline examples.
-
+Building the configs only assembles the pipeline. `pipeline.run()` publishes, so it needs a reachable FDP and credentials. The username comes from the `FDP_USERNAME` environment variable. The API key comes from the system keyring, which must contain an entry for the FDP URL (the same `URL` you pass to `FDPConfig`) and the username, holding the associated API key. Add it once with:
+ 
+```bash
+keyring set <FDP URL> <username>
+```
+ 
+**Known issue:** if the keyring has no matching entry, publishing fails with a `TypeError` about concatenating `None` and a string, without mentioning the keyring. If you see that error, check that the entry exists for this exact URL and username.
+ 
+`HRIcore_v2_LUMC` and `default_values_lumc.yaml` hold LUMC-specific defaults. The [user guide](docs/source/user_guide.md) explains how to configure the FDP endpoint and credentials, and the [pipeline usage guide](docs/source/pipeline_usage.md) has more pipeline examples
 ## Documentation
 
 The full guides are in [`docs/source/`](docs/source/):
