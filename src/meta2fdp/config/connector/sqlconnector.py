@@ -17,7 +17,9 @@ class SQLConnectorConfig(BaseConfig):
     connector_type: str
     model_config = ConfigDict(arbitrary_types_allowed=True)
     environmentprovider: EnvSecretsProvider = Field(default_factory=EnvSecretsProvider)
-    keyringprovider: KeyringSecretsProvider = Field(default_factory=KeyringSecretsProvider)
+    keyringprovider: KeyringSecretsProvider = Field(
+        default_factory=KeyringSecretsProvider
+    )
     tds_version: str = "7.4"  # default tds version for mssql
     catalog_id: str = "catalog"  # default catalog table name
     dataset_id: str = "dataset"  # default dataset table name
@@ -30,7 +32,6 @@ class SQLConnectorConfig(BaseConfig):
             "connector_name": self.connector_name,
             "connector_type": self.connector_type,
         }
-
 
     def validate_config(self) -> bool:
         type(self).model_validate(self.model_dump())
