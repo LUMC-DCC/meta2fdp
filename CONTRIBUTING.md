@@ -30,7 +30,7 @@ git checkout -b feature/my-new-connector
 Install dependencies using the existing project configuration:
 
 ```bash
-git clone https://github.com/FAIRDataTeam/meta2fdp.git
+git clone https://github.com/LUMC-DCC/meta2fdp.git
 cd meta2fdp
 uv sync
 python -m pip install -e .
