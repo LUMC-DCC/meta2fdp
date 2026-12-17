@@ -44,7 +44,7 @@ class AbstractSchema(metaclass=ABCMeta):
         :param HRIresource: A DCATResource class (HRI resources inherit this parent class)
         :type HRIresource: DCATResource
         :param uri: The subject uri that defines the class, either a fdp url with /new
-        or the exact uri of the resource it should replace in the FDP
+            or the exact uri of the resource it should replace in the FDP
         :type uri: URIRef
         :return: A RDFLib Graph object containing the metadata of a resource
         :rtype: Graph
@@ -53,14 +53,14 @@ class AbstractSchema(metaclass=ABCMeta):
     def instantiate_agent(self, metadata: Series, agent_prefix: str) -> HRIAgent:
         """A function that uses the Series containing metadata and instantiates a
         SeMPyRO HRIAgent class. This could be information about a creator or publisher
-         in a catalog for example.
+        in a catalog for example.
         The implementation in the abstract function
         shows all possible inputs for the class. Mandatory properties have an
         example of accessing the Series for the appropriate values and converting
         them to the correct value type for that property.
 
         :param agent_prefix: The prefix used in the value labels that are associated with
-        metatdat properties.
+            metatdat properties.
         :type agent_prefix: str
         :param metadata: A Series containing metadata about an Agent.
         :type metadata: Series

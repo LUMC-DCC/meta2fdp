@@ -1,13 +1,12 @@
-"""Abstract client class for FDP interaction. This class defines the interface for all clients that interact with an FDP server. It contains abstract methods that must be implemented by any concrete client class that inherits from it. The methods include functions for checking connection status, getting API tokens, getting and posting resources, publishing resources, and updating resource graphs.
-"""
+"""Abstract client class for FDP interaction. This class defines the interface for all clients that interact with an FDP server. It contains abstract methods that must be implemented by any concrete client class that inherits from it. The methods include functions for checking connection status, getting API tokens, getting and posting resources, publishing resources, and updating resource graphs."""
+
 from abc import ABCMeta, abstractmethod
 from rdflib import Graph, URIRef
 
-class AbstractClient(metaclass=ABCMeta):
 
+class AbstractClient(metaclass=ABCMeta):
     def __init__(self, config) -> None:
         self.config = config
-
 
     @abstractmethod
     def connection_status(self) -> int:
@@ -17,10 +16,9 @@ class AbstractClient(metaclass=ABCMeta):
         :rtype: int
         """
 
-
     @abstractmethod
     def get_api_token(self, keyring_service: str, keyring_username: str) -> str:
-        """        This function generates an bearer-token:
+        """This function generates an bearer-token:
         https://swagger.io/docs/specification/authentication/bearer-authentication/
         This is a token that can be used to authenticate your requests to the FDP server. The password should be aquired through a keyring service.
 
@@ -52,7 +50,7 @@ class AbstractClient(metaclass=ABCMeta):
         :param resoure_ttl: A graph serialized in the ttl format
         :type resoure_ttl: str
         :param resource_type: The resource type/class name on the FDP,
-        this is case sensitive and will be used in the requests in this way: <https://fdp.org/RESOURCE_TYPE>
+            this is case sensitive and will be used in the requests in this way: <https://fdp.org/RESOURCE_TYPE>
         :type resource_type: str
         :return: Location of the new resource on the FDP ie URL
         :rtype: str
@@ -67,23 +65,26 @@ class AbstractClient(metaclass=ABCMeta):
         """
 
     @abstractmethod
-    def put_resource(self, resource_ttl: Graph, resource_url: URIRef, resource_type: str):
+    def put_resource(
+        self, resource_ttl: Graph, resource_url: URIRef, resource_type: str
+    ):
         """Put completely new resource description of a specific type to an existing
         resource location on the FDP.
 
         :param resource_ttl: A graph serialized in the ttl format it should
-        contain the triples that are automatically added to the resource description
-        by the FDP
+            contain the triples that are automatically added to the resource description
+            by the FDP
         :type resource_ttl: Graph
         :param resource_url: The URL of the existing resource location on the FDP
         :type resource_url: URIRef
         :param resource_type: The resource type/class name on the FDP,
-        this is case sensitive and will be used in the requests in this way: <https://fdp.org/RESOURCE_TYPE>
+            this is case sensitive and will be used in the requests in this way: <https://fdp.org/RESOURCE_TYPE>
         :type resource_type: str
         """
 
-
-    def update_resource_graph(self, new_graph: Graph, resource_url: URIRef, resource_type: URIRef):
+    def update_resource_graph(
+        self, new_graph: Graph, resource_url: URIRef, resource_type: URIRef
+    ):
         # graph interaction and fdp interaction
         """
         Update resource with new content. To ensure PUT requests
@@ -103,7 +104,6 @@ class AbstractClient(metaclass=ABCMeta):
         :rtype: RDFLib Graph
         """
 
-
     def get_dict_of_child_ids(self, resource_graph: Graph) -> dict:
         # graph interaction and fdp interaction
         """Get all child URL's and dcterm:identifiers for a given catalog.
@@ -114,4 +114,3 @@ class AbstractClient(metaclass=ABCMeta):
         :return: dictionary with key=dataset identifier: value=purl
         :rtype: dict
         """
-    

@@ -453,13 +453,13 @@ class Hriv2Schema(AbstractSchema):
     def instantiate_agent(self, agent_metadata: dict, prefix="") -> HRIAgent:
         """A function that uses the Series containing metadata and instantiates a
         SeMPyRO HRIAgent class. This could be information about a creator or publisher
-         in a catalog for example.
+        in a catalog for example.
         The implementation shows all possible inputs for the class. Mandatory properties have an
         example of accessing the Series for the appropriate values and converting
         them to the correct value type for that property.
 
         :param agent_prefix: The prefix used in the value labels that are associated with
-        metatdat properties.
+            metatdat properties.
         :type agent_prefix: str
         :param metadata: A Series containing metadata about an Agent.
         :type metadata: Series
